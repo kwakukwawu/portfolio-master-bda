@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio évolutif de KWAWU Kwaku Masuboe — Algorithmique et complexité, Leçon 1.">
+<title>Portfolio – Leçon 1 | KWAWU Kwaku Masuboe</title>
+<style>
+:root{
+  --navy:#17324d;--blue:#245b83;--teal:#287b78;--ink:#243447;
+  --muted:#627386;--paper:#f3f6f9;--white:#fff;--line:#dce5ec;
+  --soft:#edf4f8;--soft-teal:#edf7f5;--shadow:0 8px 24px rgba(23,50,77,.06)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Segoe UI",Arial,sans-serif}
+a{color:var(--blue)}
+.container{max-width:1080px;margin:auto;padding:28px 22px 60px}
+.identity{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.identity strong{color:var(--navy);letter-spacing:.04em}
+.identity span{font-size:.9rem;color:var(--muted)}
+.hero{background:var(--navy);color:#fff;padding:34px clamp(22px,5vw,48px);border-radius:14px}
+.kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.13em;color:#b9d7e8;font-weight:700}
+.hero h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:10px 0}
+.hero p{max-width:760px;color:#e2edf4;margin:0}
+.student{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:.92rem;color:#e2edf4}
+.student span{border-top:1px solid rgba(255,255,255,.25);padding-top:8px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+nav a{background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px 12px;text-decoration:none;font-size:.9rem;font-weight:600}
+nav a:hover{background:var(--soft)}
+section{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:25px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:14px}
+h2{font-size:1.3rem;color:var(--navy);margin:0 0 8px}
+h3{font-size:1.04rem;color:var(--navy);margin:22px 0 7px}
+.intro{color:var(--muted);margin:0 0 18px;font-size:.94rem}
+p{margin:9px 0}
+.number{display:inline-grid;place-items:center;width:29px;height:29px;background:var(--soft);color:var(--blue);border-radius:7px;margin-right:8px;font-size:.9rem}
+.note{background:var(--soft-teal);border-left:4px solid var(--teal);padding:13px 16px;margin:16px 0;border-radius:0 7px 7px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.topic{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fcfdfe}
+.topic h3{margin:0 0 5px;font-size:1rem}
+.topic p{margin:0;color:#4d6072;font-size:.94rem}
+.formula{display:block;background:#f1f5f8;border-radius:6px;padding:8px 11px;margin-top:8px;font-family:Consolas,monospace;color:#214d70}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f1f5f8;color:var(--navy)}
+tr:last-child td{border-bottom:0}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+.field{margin:17px 0}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:7px}
+textarea{width:100%;min-height:96px;border:1px solid #cbd7e1;border-radius:8px;padding:12px;font:inherit;line-height:1.55;color:var(--ink);resize:vertical;background:#fff}
+textarea:focus{outline:3px solid #dceaf3;border-color:var(--blue)}
+.actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:14px}
+button{border:0;border-radius:7px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf0f4;color:var(--navy)}
+.status{font-size:.9rem;color:var(--teal)}
+.resource{padding:12px 0;border-bottom:1px solid var(--line)}
+.resource:last-child{border:0}
+.resource strong{display:block;color:var(--navy)}
+.small{font-size:.88rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.88rem;padding:14px}
+@media(max-width:700px){.container{padding:16px 12px 40px}.identity{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}section{padding:19px}.hero{border-radius:10px}}
+@media print{
+ body{background:white}.container{max-width:none;padding:0}.identity nav,.actions{display:none}
+ .hero{border-radius:0;print-color-adjust:exact}.hero,section{box-shadow:none}
+ section{break-inside:avoid;margin:10px 0;padding:16px}
+ textarea{min-height:70px;border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="identity">
+    <strong>PORTFOLIO ÉVOLUTIF · ALC2101</strong>
+    <span>Université Virtuelle de Côte d’Ivoire · Année académique 2026–2027</span>
+  </div>
+
+  <header class="hero" id="accueil">
+    <div class="kicker">Master 1 · Big Data Analytics · Leçon 1</div>
+    <h1>Preuve et complexité algorithmique</h1>
+    <p>Dans cette première leçon, je présente les notions que j’ai étudiées pour vérifier qu’un algorithme donne le résultat attendu, qu’il termine et que son coût reste maîtrisé lorsque la taille des données augmente.</p>
+    <div class="student">
+      <span><b>Étudiant :</b> KWAWU Kwaku Masuboe</span>
+      <span><b>Formation :</b> Master 1 Big Data Analytics (BDA)</span>
+      <span><b>Établissement :</b> UVCI</span>
+      <span><b>Cours :</b> ALC2101 – Algorithmique et complexité</span>
+      <span><b>Enseignant :</b> Dr. ATTA Amanvon Ferdinand</span>
+    </div>
+  </header>
+
+  <nav aria-label="Navigation de la leçon">
+    <a href="#journal">1. Journal réflexif</a>
+    <a href="#synthese">2. Synthèse</a>
+    <a href="#application">3. Application</a>
+    <a href="#autoevaluation">4. Auto-évaluation</a>
+    <a href="#td">TD 1</a>
+  </nav>
+
+  <section id="journal">
+    <h2><span class="number">1</span>Journal d’apprentissage réflexif</h2>
+    <p class="intro">Mon retour sur les apprentissages de cette semaine.</p>
+    <p>Cette semaine, j’ai étudié la preuve et la complexité algorithmique. J’ai retenu qu’un algorithme doit non seulement produire le résultat attendu, mais aussi terminer son exécution. La distinction entre terminaison, correction partielle et correction totale m’a permis de mieux comprendre ce qu’il faut démontrer pour établir la fiabilité d’un algorithme. J’ai également travaillé sur les invariants de boucle et les variants, qui servent respectivement à justifier la correction et la terminaison. Pour l’analyse des performances, j’ai découvert comment utiliser la notation grand O afin de décrire l’évolution du coût en fonction de la taille des données. Les boucles imbriquées et les appels récursifs demandent encore de l’attention dans mes calculs. Je dois donc m’exercer davantage pour être plus à l’aise dans les démonstrations et les analyses.</p>
+    <div class="note"><strong>Mon point de vigilance :</strong> dans les prochains exercices, je veux prendre le temps de préciser la variable étudiée, le nombre d’itérations et la justification mathématique avant d’annoncer une complexité.</div>
+  </section>
+
+  <section id="synthese">
+    <h2><span class="number">2</span>Synthèse personnelle des concepts clés</h2>
+    <p class="intro">Les principales notions de la leçon, reformulées avec mes mots.</p>
+    <p>Un algorithme est une suite finie et non ambiguë d’opérations qui transforme des données d’entrée en un résultat. Pour l’étudier correctement, je dois répondre à deux questions : est-ce qu’il fait bien ce qui est demandé et est-ce qu’il le fait avec un coût raisonnable ?</p>
+
+    <div class="grid">
+      <article class="topic">
+        <h3>La terminaison</h3>
+        <p>Un algorithme termine lorsque son exécution s’arrête pour les entrées considérées. Pour une boucle « Pour », le nombre d’itérations est fixé. Pour une boucle « Tant que », je peux rechercher un variant entier, positif ou nul, qui diminue strictement à chaque itération.</p>
+      </article>
+      <article class="topic">
+        <h3>La correction partielle</h3>
+        <p>Elle consiste à montrer que si l’algorithme termine, alors le résultat obtenu respecte la propriété attendue. Pour une boucle, on utilise un invariant : une propriété vraie avant la boucle et conservée à chaque itération.</p>
+      </article>
+      <article class="topic">
+        <h3>La correction totale</h3>
+        <p>La correction totale réunit les deux démonstrations : l’algorithme termine et, lorsqu’il termine, il fournit le résultat attendu.</p>
+        <span class="formula">Correction totale = terminaison + correction partielle</span>
+      </article>
+      <article class="topic">
+        <h3>L’invariant de boucle</h3>
+        <p>Sa preuve comporte trois étapes : l’initialisation (il est vrai au départ), la conservation (il reste vrai après une itération) et la conclusion (il permet d’établir le résultat à la sortie).</p>
+      </article>
+      <article class="topic">
+        <h3>Complexité temporelle</h3>
+        <p>Elle estime le nombre d’opérations effectuées en fonction de la taille des données. On peut étudier le meilleur cas, le cas moyen et le pire cas. Le cours met l’accent sur le pire cas, qui donne une borne supérieure.</p>
+      </article>
+      <article class="topic">
+        <h3>Complexité spatiale</h3>
+        <p>Elle concerne la quantité de mémoire utilisée par l’algorithme pendant son exécution. Le cours développe principalement l’analyse temporelle, mais le même principe d’étude selon la taille des données peut être appliqué.</p>
+      </article>
+    </div>
+
+    <h3>Comprendre la notation grand O</h3>
+    <p>La notation grand O décrit la croissance du coût d’un algorithme lorsque la taille des données devient grande. Elle permet de comparer des algorithmes sans dépendre directement de la vitesse d’une machine ou d’un langage de programmation. On retient principalement le terme dominant et on ne tient pas compte des constantes multiplicatives.</p>
+    <table>
+      <thead><tr><th>Complexité</th><th>Interprétation</th><th>Exemple courant</th></tr></thead>
+      <tbody>
+        <tr><td><b>O(1)</b></td><td>Constante : le coût ne dépend pas de n.</td><td>Une affectation simple.</td></tr>
+        <tr><td><b>O(log n)</b></td><td>Logarithmique : la taille est réduite à chaque étape.</td><td>Diviser successivement une valeur par 2.</td></tr>
+        <tr><td><b>O(n)</b></td><td>Linéaire : le travail augmente proportionnellement à n.</td><td>Parcourir un tableau une seule fois.</td></tr>
+        <tr><td><b>O(n log n)</b></td><td>Quasi-linéaire.</td><td>Certains algorithmes de tri efficaces.</td></tr>
+        <tr><td><b>O(n²)</b></td><td>Quadratique : le coût peut venir de deux boucles imbriquées.</td><td>Comparer toutes les paires d’éléments.</td></tr>
+        <tr><td><b>O(2ⁿ)</b></td><td>Exponentielle : le coût augmente très rapidement.</td><td>Certaines recherches exhaustives.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Règles pratiques de calcul</h3>
+    <ul>
+      <li>Une opération élémentaire (affectation, lecture, écriture ou comparaison simple) est considérée en <b>O(1)</b>.</li>
+      <li>Pour deux blocs exécutés l’un après l’autre, on retient le terme dominant : O(f(n)) + O(g(n)) = O(max(f(n), g(n))).</li>
+      <li>Une boucle de n itérations dont le corps est en O(1) est en <b>O(n)</b>.</li>
+      <li>Deux boucles imbriquées parcourant chacune n éléments conduisent généralement à <b>O(n²)</b>, si le travail intérieur est constant.</li>
+      <li>Pour un algorithme récursif, on établit une relation de récurrence puis on la résout.</li>
+    </ul>
+
+    <h3>Les classes de problèmes</h3>
+    <ul>
+      <li><b>Classe P :</b> problèmes qui peuvent être résolus par un algorithme en temps polynomial.</li>
+      <li><b>Classe NP :</b> problèmes de décision pour lesquels une solution proposée peut être vérifiée en temps polynomial.</li>
+      <li><b>NP-difficile :</b> problème vers lequel tout problème de NP peut être réduit en temps polynomial.</li>
+      <li><b>NP-complet :</b> problème qui appartient à NP et qui est également NP-difficile.</li>
+    </ul>
+    <p>Une réduction polynomiale permet de transformer une instance d’un problème en une instance d’un autre problème, en conservant la réponse. La notation <b>X ≤p Y</b> signifie que X se réduit polynomialement à Y. Elle sert notamment à comparer la difficulté de problèmes.</p>
+  </section>
+
+  <section id="application">
+    <h2><span class="number">3</span>Application pratique dans mon contexte</h2>
+    <p class="intro">Lien avec les données réseau et les activités télécom.</p>
+    <p>Dans le domaine des réseaux et des télécommunications, les équipements produisent des journaux contenant des événements : connexions, erreurs, alertes ou changements d’état. On peut imaginer un fichier qui contient <b>n événements</b> et dans lequel je cherche une adresse IP ou un message précis.</p>
+    <p>Si je parcours les événements un par un, chaque élément est examiné au plus une fois. Dans le pire cas, la recherche vérifie les n éléments : sa complexité temporelle est donc <b>O(n)</b>. Si le volume des journaux augmente, le nombre de vérifications augmente lui aussi proportionnellement.</p>
+    <p>Cette analyse m’aide à réfléchir au choix d’une méthode de traitement lorsque les données deviennent nombreuses. Elle me rappelle aussi qu’un résultat rapide n’est pas suffisant : je dois vérifier que le programme examine correctement les données et qu’il termine. Dans un projet de supervision ou d’analyse de journaux réseau, ces deux aspects sont importants pour obtenir un traitement fiable.</p>
+    <div class="note"><strong>Exemple illustratif :</strong> pour rechercher une adresse IP dans une liste de 5 000 événements non triés, une recherche séquentielle peut nécessiter jusqu’à 5 000 vérifications. Il s’agit d’une illustration théorique de O(n), et non d’une mesure effectuée sur un réseau réel.</div>
+  </section>
+
+  <section id="autoevaluation">
+    <h2><span class="number">4</span>Auto-évaluation et méta-cognition</h2>
+    <p class="intro">Mon bilan de cette première leçon. Ces réponses sont modifiables : je dois les ajuster en fonction de ce que je suis réellement capable de faire seul.</p>
+    <div class="field">
+      <label for="master">Ce que je maîtrise bien</label>
+      <textarea id="master">Je comprends la différence entre la terminaison, la correction partielle et la correction totale. Je sais également reconnaître les cas simples de complexité constante et linéaire, et expliquer pourquoi le parcours complet d’un tableau est en O(n).</textarea>
+    </div>
+    <div class="field">
+      <label for="improve">Ce que je dois améliorer</label>
+      <textarea id="improve">Je dois encore progresser dans la construction et la démonstration d’un invariant de boucle. Je dois aussi m’entraîner à analyser les boucles imbriquées et à établir la récurrence d’un algorithme récursif. La distinction entre les classes P, NP, NP-difficile et NP-complet mérite également d’être approfondie.</textarea>
+    </div>
+    <div class="field">
+      <label for="strategy">Ma stratégie pour progresser</label>
+      <textarea id="strategy">Je vais reprendre les exemples du support de cours, puis traiter les quatre exercices du TD 1 sans regarder de corrigé dans un premier temps. Pour chaque algorithme, je vais identifier les variables, compter les itérations, justifier l’invariant ou le variant lorsqu’il y en a un, puis expliquer le résultat avec mes propres mots. Je vérifierai enfin mes calculs et je reprendrai les points que je n’arrive pas encore à expliquer clairement.</textarea>
+    </div>
+    <div class="actions">
+      <button class="primary" id="save">Enregistrer mes réponses</button>
+      <button class="secondary" id="print">Imprimer / enregistrer en PDF</button>
+      <button class="secondary" id="reset">Réinitialiser les réponses</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section id="td">
+    <h2><span class="number">+</span>TD 1 – Preuve et complexité algorithmique</h2>
+    <p class="intro">Travail dirigé associé à la leçon 1 – travail individuel, durée estimée : 2 heures.</p>
+    <p>Le TD vise à consolider la preuve de correction d’un algorithme et l’analyse de complexité à l’aide de la notation grand O. Il comporte quatre exercices :</p>
+    <div class="resource">
+      <strong>Exercice 1 – Prouver la correction totale de calculSomme</strong>
+      <span>Il faut justifier la terminaison de la boucle « Pour », puis établir un invariant montrant que result contient la somme des éléments déjà parcourus.</span>
+    </div>
+    <div class="resource">
+      <strong>Exercice 2 – Étudier la complexité de calculDiv</strong>
+      <span>La variable n est divisée par 2 à chaque passage tant que n est supérieur à 1. Il faut relier le nombre d’itérations à la taille initiale de n.</span>
+    </div>
+    <div class="resource">
+      <strong>Exercice 3 – Étudier la complexité de calcul</strong>
+      <span>La boucle s’exécute tant que i est inférieur à n. La condition sur la parité de i modifie j, mais il faut d’abord compter le nombre de passages dans la boucle.</span>
+    </div>
+    <div class="resource">
+      <strong>Exercice 4 – Étudier la complexité de calculFib</strong>
+      <span>La fonction effectue deux appels récursifs sur n/2, avec un travail constant en dehors des appels. Il faut écrire puis résoudre la récurrence.</span>
+    </div>
+    <div class="note"><b>Repères de vérification pour mes analyses :</b> l’exercice 2 conduit à une croissance logarithmique O(log n) ; l’exercice 3 est linéaire O(n) ; l’exercice 4 suit T(n) = 2T(n/2) + O(1), donc O(n). Pour l’exercice 1, la preuve doit comporter la terminaison et les trois étapes de l’invariant.</div>
+    <p class="small">Sources de travail : support ALC2101, « Leçon 1 – Preuve et complexité algorithmique » ; « TD 1 – Preuve et complexité Algorithmique » ; modèle « Portfolio Évolutif – UE Algorithmique et Complexité ».</p>
+  </section>
+
+  <footer>KWAWU Kwaku Masuboe · Master 1 Big Data Analytics · UVCI · Portfolio évolutif – Leçon 1</footer>
+</div>
+<script>
+const fieldIds = ["master","improve","strategy"];
+const storageKey = "portfolio-uvci-alc2101-lecon1-kwawu";
+const defaults = {};
+fieldIds.forEach(id => defaults[id] = document.getElementById(id).value);
+function loadAnswers(){
+  try{
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if(saved) fieldIds.forEach(id => {
+      if(typeof saved[id] === "string") document.getElementById(id).value = saved[id];
+    });
+  }catch(e){}
+}
+document.getElementById("save").addEventListener("click", () => {
+  const answers = {};
+  fieldIds.forEach(id => answers[id] = document.getElementById(id).value);
+  try{
+    localStorage.setItem(storageKey, JSON.stringify(answers));
+    document.getElementById("status").textContent = "Réponses enregistrées dans ce navigateur.";
+  }catch(e){
+    document.getElementById("status").textContent = "Enregistrement indisponible dans ce navigateur.";
+  }
+});
+document.getElementById("print").addEventListener("click", () => window.print());
+document.getElementById("reset").addEventListener("click", () => {
+  fieldIds.forEach(id => document.getElementById(id).value = defaults[id]);
+  localStorage.removeItem(storageKey);
+  document.getElementById("status").textContent = "Réponses initiales rétablies.";
+});
+loadAnswers();
+</script>
+</body>
+</html>
